@@ -1,0 +1,15 @@
+{
+  "name": "Nest — a household operating system",
+  "short_name": "Nest",
+  "description": "Shopping, chores and bills for one house, exchanged directly between its devices. No accounts, no server.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f2",
+  "theme_color": "#101418",
+  "lang": "en-IN",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

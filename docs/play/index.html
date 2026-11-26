@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nest — a household operating system</title>
+<meta name="description" content="Shopping, chores and bills for one house, exchanged directly between its devices. No accounts, no server.">
+<meta name="theme-color" content="#101418">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{--bg:#f6f5f2;--panel:#fff;--ink:#14181d;--muted:#5d666f;--line:#d9d6cf;--accent:#2f6b5f;--accent-ink:#fff;
+        --bad:#a02a2a;--warn:#8a5a00;--ok:#1f5f4f;--mono:ui-monospace,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;font-size:15px}
+  header.top{border-bottom:1px solid var(--line);background:var(--panel);padding:14px 20px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+  header.top h1{font-size:18px;margin:0}
+  header.top p{margin:0;color:var(--muted);font-size:13px}
+  header.top a{margin-left:auto;color:var(--accent);font-size:13px;text-decoration:none;border-bottom:1px solid currentColor}
+  main{max-width:940px;margin:0 auto;padding:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+  .card h2{font-size:15px;margin:0 0 6px}
+  .card p.claim{margin:0 0 8px;color:var(--muted);font-size:13px}
+  label.fld{display:block;font-size:11px;color:var(--muted);margin:8px 0 4px;text-transform:uppercase;letter-spacing:.06em}
+  input[type=text]{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:inherit;width:100%}
+  button{font:inherit;font-size:13px;padding:8px 13px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+  button.small{padding:4px 9px;font-size:12px}
+  .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .bar .grow{flex:1}
+  .hint{color:var(--muted);font-size:12px}
+  .status{margin:10px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:13px;display:none}
+  .status.show{display:block}
+  .status.bad{border-color:#e3b7b7;background:#fdf3f3;color:#7d1f1f}
+  .status.ok{border-color:#b7d8cd;background:#f2f9f6;color:#14503f}
+  .status.warn{border-color:#e8d5ae;background:#fdf8ee;color:#6b4700}
+  ul.list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:7px}
+  ul.list li{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:9px 11px;background:#fbfaf8;font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+  ul.list li.done{opacity:.62}
+  ul.list li .meta{display:block;font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:3px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  @media(max-width:860px){.grid3{grid-template-columns:1fr}}
+  .note{margin:10px 0 0;padding:10px 12px;border:1px solid #c9ded8;border-left:4px solid var(--accent);border-radius:8px;background:#f1f8f6;font-size:12.5px;color:#1d4a41}
+  footer{max-width:940px;margin:0 auto;padding:18px 20px 40px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Nest</h1>
+  <p>Shopping, chores and bills for one house. No accounts, no server — the house is the network.</p>
+  <a href="../index.html">about</a>
+</header>
+
+<main>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <p class="note"><strong>The LAN transport is not built.</strong> This demo keeps two copies of the house on one device and exchanges them through
+    the same <code>sync()</code> a peer link would use, so you can watch an item cross from one copy to the other. The link itself is named as
+    absent rather than faked.</p>
+
+  <section class="card">
+    <h2>The house</h2>
+    <div class="bar" style="margin-top:0">
+      <div style="flex:2"><label class="fld" for="memberName">Who lives here</label><input type="text" id="memberName" placeholder="a name, and nothing else"></div>
+      <button type="button" id="memberBtn" style="margin-top:16px">Add</button>
+      <button class="primary" type="button" id="syncBtn" style="margin-top:16px">Sync the two devices</button>
+    </div>
+    <div class="hint" id="houseSays"></div>
+    <div class="hint" id="memberList"></div>
+  </section>
+
+  <div class="grid3">
+    <section class="card">
+      <h2>Shopping</h2>
+      <div class="bar" style="margin-top:0">
+        <div style="flex:2"><label class="fld" for="itemName">Item</label><input type="text" id="itemName" placeholder="milk"></div>
+        <button type="button" id="itemBtn" style="margin-top:16px">Add</button>
+      </div>
+      <ul class="list" id="itemList"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Chores</h2>
+      <label class="fld" for="choreName">Chore</label><input type="text" id="choreName" placeholder="clean the tank">
+      <label class="fld" for="choreWho">Who</label><input type="text" id="choreWho" placeholder="a name">
+      <label class="fld" for="choreDue">Due (dd/mm/yyyy)</label><input type="text" id="choreDue" placeholder="30/11/2026">
+      <div class="bar"><button type="button" id="choreBtn">Add the chore</button></div>
+      <ul class="list" id="choreList"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Bills</h2>
+      <label class="fld" for="billName">Bill</label><input type="text" id="billName" placeholder="water bill">
+      <label class="fld" for="billAmount">Amount</label><input type="text" id="billAmount" placeholder="1,240.50">
+      <label class="fld" for="billWho">Who pays</label><input type="text" id="billWho" placeholder="a name">
+      <label class="fld" for="billDue">Due (dd/mm/yyyy)</label><input type="text" id="billDue" placeholder="05/12/2026">
+      <div class="bar"><button type="button" id="billBtn">Add the bill</button></div>
+      <ul class="list" id="billList"></ul>
+    </section>
+  </div>
+
+  <div class="bar">
+    <button type="button" class="small" id="exportBtn">Export the house</button>
+    <span class="hint" id="ioNote"></span>
+  </div>
+
+  <footer>
+    Nest holds the house on each device and exchanges it directly. There are no accounts and no logins — a member is a name. With no peers the
+    house opens as last known and says so, and a payment is refused rather than recorded on one device only: a bill marked paid in one place is a
+    bill someone pays twice.
+    <br>PolyForm Noncommercial 1.0.0 · (c) 2026 Dr Sohil Momin ·
+    <a href="https://github.com/drsamonline/app-nest/releases/tag/app-latest">Windows, Android and Linux builds</a>
+  </footer>
+</main>
+
+<script src="web-kit.js"></script>
+<script src="export-kit.js"></script>
+<script src="nest-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

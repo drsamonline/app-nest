@@ -1,0 +1,37 @@
+NOTICE
+======
+
+Nest — https://github.com/drsamonline/app-nest
+Copyright 2026 Dr Sohil Momin. Licensed under PolyForm Noncommercial 1.0.0 (see LICENSE).
+
+Third-party components
+----------------------
+
+None. Nest has no third-party dependency and no CDN.
+
+Vendored from this project's own kits (same licence, same author), copied verbatim on 26/11/2026:
+
+- web-kit 0.1.0 — docs/play/web-kit.js — the offline shell, storage helpers and PWA registration
+- export-kit 1.0.0 — docs/play/export-kit.js — Blob download, used for the house export
+
+Neither kit is modified. Neither makes a network request.
+
+The transport gap
+-----------------
+
+The LAN transport is NOT built. The engine takes a bus with send/on and ships with a same-device bus, so
+the merge and the sync run and can be tested. A peer link over the house Wi-Fi would be a runtime network
+call, which this fleet does not make, and faking it would misrepresent the app.
+
+No accounts
+-----------
+
+There is no password, login, token or account id in this app. A member is a name and nothing else, and
+the merge works from names. There is no feed, no following and no comments: the spec forbids a social
+app and the code has no shape for one.
+
+Money
+-----
+
+Every amount is an integer number of paise, as in the rest of this fleet: "1,240.50" is 124050, and a
+non-numeric amount is refused with the value shown rather than guessed at.
