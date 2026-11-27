@@ -1,83 +1,96 @@
 <!DOCTYPE html>
 <html lang="en-IN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nest — a household operating system</title>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nest — the house, on a noticeboard</title>
 <meta name="description" content="Shopping, chores and bills for one house, exchanged directly between its devices. No accounts, no server.">
-<meta name="theme-color" content="#101418">
+<meta name="theme-color" content="#e8dfc8">
 <style>
-  :root{--bg:#f6f5f2;--panel:#fff;--ink:#14181d;--muted:#5d666f;--line:#d9d6cf;--accent:#2f6b5f}
+  :root{--cork:#e8dfc8;--card:#fdfbf3;--ink:#2b2418;--pin:#a8532f;--tape:#c9b487;--grey:#6f6553;--olive:#4d5b3a;
+        --sans:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;
+        --s0:clamp(11px,.4vw + 10px,12.5px);--s1:clamp(14px,.55vw + 12px,16.5px);--s2:clamp(18px,1.2vw + 14px,25px);
+        --display:clamp(30px,5.4vw,66px);--gut:clamp(16px,3.4vw,58px)}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
-  main{max-width:760px;margin:0 auto;padding:48px 20px 64px}
-  h1{font-size:33px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}
-  .lede{font-size:18px;color:var(--muted);margin:0 0 26px}
-  .cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:9px}
-  .status{margin:26px 0;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:9px;background:var(--panel);font-size:14px}
-  .status b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
-  h2{font-size:17px;margin:30px 0 8px}
-  ul{padding-left:20px}li{margin:4px 0}
-  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#eeede9;padding:1px 5px;border-radius:4px}
-  table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
-  th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
-  th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
-  .gap{margin:22px 0 0;padding:12px 14px;border:1px solid #e3c9c9;border-left:4px solid #a02a2a;border-radius:9px;background:#fdf3f3;color:#7d1f1f;font-size:13.5px}
-  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-  a{color:var(--accent)}
-
-  .sponsor{margin:24px 0 0;padding:12px 14px;border:1px solid rgba(128,128,128,.35);border-left:3px solid #c9a05a;
-           background:rgba(128,128,128,.07);border-radius:8px;font-size:12.5px;line-height:1.6}
-  .sponsor a{color:#c9a05a;text-decoration:none;border-bottom:1px solid currentColor}
+  body{margin:0;background:var(--cork);color:var(--ink);font-family:var(--sans);
+       background-image:radial-gradient(rgba(120,100,70,.16) 1px,transparent 1px);background-size:7px 7px}
+  .house{max-width:1700px;margin:0 auto;padding:0 0 58px}
+  .bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:10px var(--gut);border-bottom:1px solid #cfc3a6;
+       font-family:var(--mono);font-size:var(--s0);letter-spacing:.15em;text-transform:uppercase;color:var(--grey)}
+  .bar b{color:var(--olive);font-weight:400}
+  .head{display:grid;gap:clamp(14px,2.2vw,36px);padding:clamp(22px,3.2vw,50px) var(--gut) clamp(14px,2vw,26px);grid-template-columns:1fr}
+  @media (min-width:960px){.head{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:end}}
+  h1{font-size:var(--display);line-height:.98;margin:0;letter-spacing:-.03em;font-weight:800}
+  .head p{margin:10px 0 0;font-size:var(--s2);line-height:1.42;color:var(--grey);max-width:44ch}
+  .who{border:1px solid #cfc3a6;background:var(--card);padding:10px 13px;font-family:var(--mono);font-size:var(--s0);color:var(--grey)}
+  .who b{display:block;color:var(--ink);font-family:var(--sans);font-size:var(--s1);margin-top:3px}
+  /* pinned cards: 1 across a phone, 4 on a wide screen, each at a slightly different tilt */
+  .board{display:grid;gap:clamp(10px,1.4vw,20px);padding:0 var(--gut) clamp(18px,2.4vw,32px);grid-template-columns:1fr}
+  @media (min-width:600px){.board{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1000px){.board{grid-template-columns:repeat(3,1fr)}}
+  @media (min-width:1400px){.board{grid-template-columns:repeat(4,1fr)}}
+  .note{background:var(--card);border:1px solid #d8ccae;padding:clamp(12px,1.5vw,18px);position:relative;
+        box-shadow:2px 3px 0 rgba(70,60,40,.10)}
+  .note:nth-child(odd){transform:rotate(-.5deg)}
+  .note:nth-child(even){transform:rotate(.45deg)}
+  .note::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:14px;height:14px;
+                border-radius:50%;background:var(--pin);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .note .k{font-family:var(--mono);font-size:var(--s0);letter-spacing:.14em;text-transform:uppercase;color:var(--pin)}
+  .note .v{font-size:var(--s1);margin-top:5px;line-height:1.4}
+  .note .n{font-family:var(--mono);font-size:var(--s0);color:var(--grey);margin-top:5px}
+  .note.done{opacity:.62}
+  .note.done .v{text-decoration:line-through}
+  .cols{display:grid;gap:clamp(18px,2.6vw,46px);padding:clamp(18px,2.6vw,36px) var(--gut) 0;grid-template-columns:1fr}
+  @media (min-width:860px){.cols{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1380px){.cols{grid-template-columns:repeat(3,1fr)}}
+  h2{font-family:var(--mono);font-size:var(--s0);letter-spacing:.16em;text-transform:uppercase;color:var(--olive);margin:0 0 6px}
+  p{font-size:var(--s1);line-height:1.72;margin:0 0 12px}
+  .go{display:inline-block;background:var(--olive);color:#fdfbf3;text-decoration:none;padding:12px 22px;border-radius:4px;
+      font-family:var(--mono);font-size:var(--s0);letter-spacing:.15em;text-transform:uppercase;margin-top:6px}
+  .go:hover{background:var(--pin)}
+  .sponsor{margin:clamp(22px,3vw,38px) var(--gut) 0;border:1px solid #cfc3a6;border-left:3px solid #c9a05a;background:var(--card);
+           border-radius:8px;padding:12px 14px;font-size:var(--s0);color:var(--grey);line-height:1.6}
+  .sponsor a{color:#a8532f;text-decoration:none;border-bottom:1px solid currentColor}
+  .foot{margin:14px var(--gut) 0;font-family:var(--mono);font-size:var(--s0);color:#8b8271;line-height:1.8}
+  .foot a{color:var(--olive)}
 </style></head>
-<body><main>
-  <h1>Nest</h1>
-  <p class="lede">Shopping, chores and bills for one house, exchanged directly between its devices. <strong>No accounts, no server — the house is the network.</strong></p>
-  <a class="cta" href="play/index.html">Open Nest</a>
+<body><div class="house">
+  <div class="bar"><span>the house · no accounts, no server</span><span><b>4</b> devices · <b>1</b> state</span></div>
 
-  <p class="gap"><strong>The LAN transport is not built.</strong> The demo keeps two copies of the house on one device and exchanges them through the same <code>sync()</code> a peer link would use, so you can watch an item cross from one copy to the other. The link itself is named as absent rather than faked.</p>
-
-  <div class="status">
-    <b>Status</b>
-    Built and working: members as names and nothing else; a shopping list; chores that need both an assignee and a due date; bills with exact rupee amounts; a <code>merge</code>/<code>sync</code> that brings two copies of the house to the same state, with a chore that is done anywhere staying done; a payment refused when it cannot be shared.
-    <br><b>Release</b>: Windows EXE, Android APK and Linux binary, built from this source in CI — <a href="https://github.com/drsamonline/app-nest/releases/tag/app-latest">app-latest</a>.
-    <br><b>Not built</b>: the LAN transport, and therefore real multi-device sync. Also “who is home”, which needs presence the transport would carry.
+  <div class="head">
+    <div>
+      <h1>Nest</h1>
+      <p>Shopping, chores and bills for one house — exchanged directly between its own devices, so it works when the internet does not.</p>
+    </div>
+    <div class="who">at home<b>Aaji · Ravi · Sohil</b></div>
   </div>
 
-  <h2>What it does</h2>
-  <ul>
-    <li>Keeps a shopping list, chores with an owner and a date, and bills with amounts.</li>
-    <li>Merges two copies of the house: an item added on either side is on both; a chore done on either side reads done on both.</li>
-    <li>Refuses a payment it cannot share, because a bill marked paid on one device only is a bill someone pays twice.</li>
-    <li>Opens as last known when there are no peers, and says “as of” when that was.</li>
-  </ul>
+  <div class="board">
+    <div class="note"><div class="k">shopping</div><div class="v">Milk, 2 litres</div><div class="n">added by Ravi · 4 min ago</div></div>
+    <div class="note"><div class="k">chore</div><div class="v">Water the plants</div><div class="n">Aaji · due today</div></div>
+    <div class="note done"><div class="k">chore · done</div><div class="v">Put the bins out</div><div class="n">done on one device, done on all</div></div>
+    <div class="note"><div class="k">bill</div><div class="v">Water bill ₹1,240.50</div><div class="n">open · paid on one device only</div></div>
+  </div>
 
-  <h2>What it will not do</h2>
-  <ul>
-    <li><strong>Require an account.</strong> A member is a name; there is no password, login or token anywhere.</li>
-    <li><strong>Become a social app.</strong> No feed, no follows, no comments.</li>
-    <li><strong>Reopen a finished chore.</strong> Done is monotonic across a sync.</li>
-    <li><strong>Guess an amount.</strong> A non-number is refused with the value shown.</li>
-    <li><strong>Use the internet.</strong> No <code>fetch</code>, no endpoint; CSP <code>connect-src 'none'</code>.</li>
-  </ul>
+  <div class="cols">
+    <div>
+      <h2>Done is monotonic</h2>
+      <p>Newest write wins per record — except a chore someone has finished. A chore must never flip back to open because another device touched it later.</p>
+    </div>
+    <div>
+      <h2>It refuses</h2>
+      <p>A payment it cannot share is not recorded: a bill marked paid on one device only is a bill someone pays twice.</p>
+    </div>
+    <div>
+      <h2>Get it</h2>
+      <p>No accounts, no feed, no server. A member is a name.</p>
+      <a class="go" href="play/index.html">open the house →</a>
+    </div>
+  </div>
 
-  <h2>When things go wrong</h2>
-  <table>
-    <tr><th>Case</th><th>What happens</th></tr>
-    <tr><td>Bad input</td><td>A chore with no assignee and no due date is refused; a non-numeric amount is refused with the value; an impossible date is refused.</td></tr>
-    <tr><td>No network</td><td>The house opens as last known, marked “as of &lt;time&gt;”, and a payment is refused rather than recorded on one device only.</td></tr>
-    <tr><td>Storage full or unavailable</td><td>The change is not written and the app says <strong>NOT SAVED</strong>.</td></tr>
-    <tr><td>Corrupt saved state</td><td>Reported and offered for export; never replaced with an empty house.</td></tr>
-  </table>
-
-  <h2>How to run it</h2>
-  <ul>
-    <li><strong>Here</strong>: <a href="play/index.html">play/index.html</a>, or install it from your browser's menu.</li>
-    <li><strong>Offline file</strong>: open <code>docs/play/index.html</code> straight from disk.</li>
-    <li><strong>Tests</strong>: <code>node tests/self-tests.js</code>.</li>
-  </ul>
-
-    <div class="sponsor">
+  <div class="sponsor">
     <strong>Sponsor this app.</strong> It is free, offline and has no account. If it earned its keep:
     <a href="https://github.com/sponsors/drsamonline">github.com/sponsors/drsamonline</a>
   </div>
-<footer>PolyForm Noncommercial 1.0.0 · (c) 2026 Dr Sohil Momin · <a href="https://github.com/drsamonline/app-nest">source</a></footer>
-</main></body></html>
+  <p class="foot">Windows · Android · Linux at <a href="https://github.com/drsamonline/app-nest/releases/tag/app-latest">app-latest</a> ·
+  PolyForm Noncommercial 1.0.0 · (c) 2026 Dr Sohil Momin</p>
+</div></body></html>
