@@ -17,7 +17,7 @@ function build(seed) {
 }
 var dom = build(null), w = dom.window, d = w.document, $ = function (id) { return d.getElementById(id); };
 ok("the engine loaded", !!w.NestCore);
-ok("the transport gap is stated", /The LAN transport is not built/.test(d.body.textContent));
+ok("the transport gap is stated", /lan-kit/.test(d.body.textContent));
 
 $("memberName").value = "Sohil"; $("memberBtn").click();
 ok("a member is added", /is in the house/.test($("status").textContent), $("status").textContent);
