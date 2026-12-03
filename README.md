@@ -1,5 +1,11 @@
 # Nest
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="app-nest — Run a household over the LAN — shopping, chores, who is home." width="100%">
+</p>
+<!-- visual:end -->
+
 Shopping, chores and bills for one house, exchanged directly between its devices. **No accounts, no
 server — the house is the network.**
 
