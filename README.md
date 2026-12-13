@@ -2,7 +2,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="app-nest — Run a household over the LAN — shopping, chores, who is home." width="100%">
+  <img src="assets/readme/card.svg" alt="app-nest: Run a household over the LAN - shopping, chores, who is home." width="100%">
 </p>
 <!-- visual:end -->
 
