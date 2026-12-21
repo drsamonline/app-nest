@@ -74,6 +74,12 @@ node tests/ui-tests.js        # the page in jsdom — 27 assertions
 node tests/page-smoke.js      # every local src/href resolves, nothing off-origin
 ```
 
+`node test-node.js` runs all 5 suites in one go and prints the total, which is the number this section states:
+
+```
+87 passed, 0 failed
+```
+
 Mutation-tested six ways on 26/11/2026. Five failed: a one-way sync (crash), a payment with no peers
 going through (3 failures), a chore with no assignee accepted (1), a bad amount guessed at (3), no-peers
 not marked stale (1). **One survived on the first run** — dropping the done-wins rule — because my fixture
